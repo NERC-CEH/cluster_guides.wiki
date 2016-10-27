@@ -12,6 +12,7 @@
 * [Submitting a job to Cirrus](#submitting-a-job-to-cirrus)
 * [Useful tricks and tips](#useful-tricks-and-tips)
     * [Daisy-chaining JAGS models](#daisy-chaining-jags-models)
+    * [Parallelising across chains in JAGS](#parallelising-across-chains-in-jags) 
     * [Helpful linux commands](#helpful-linux-commands)
     * [Creating custom commands with .bashrc](#creating-custom-commands-with-bashrc)
 
@@ -181,6 +182,25 @@ daisy <- function(rdataFile, outDir = getwd(),
               filename = gsub('.rdata$',
                               paste('_it', out$n.iter, '.rdata', sep = ''),
                               rdataFile)))
+}
+```
+
+## Parallelising across chains in JAGS
+
+```r
+# Define the function that will run an MCMC chain on each processor 
+parallel_fun <- function(chain){
+  # 8a. defining directory for each CPU
+  dir.create(paste(wd,"/chain", chain,"_", cLength, sep=""))
+  subfolder <- paste(wd, "/", "chain", chain, "_", cLength, sep="")
+ 
+  # 8b. call JAGS
+  jagsModel <- jags.model(file = paste(wd, "/", model_file, sep=""), data=Data, inits = inits.fn, n.chains = 1, n.adapt = 100)
+ 
+  update(jagsModel, n.iter = n.update) # burn in
+  samples <- coda.samples(jagsModel, variable.names = para.names, n.iter = n.iter, thin = 10)
+  save(samples, file = paste(subfolder, "/chain", chain, ".Rdata", sep=""))
+  # file.path also useful
 }
 ```
 
