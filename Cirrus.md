@@ -26,7 +26,11 @@ The easiest way to get files onto Cirrus is to use a program called WinSCP
 
 2. Open WinSCP and select new site fro the left hand pane. On the right select protocol 'SFTP', set the host name to 'cirrus' on port '22' and add your username and password. Once this is complete you can save this for the future by pressing save. Press login to create the connection to Cirrus.
 
+![winscp console](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_console.png)
+
 3. When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on Cirrus. Your space on Cirrus is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off Cirrus. 
+
+![winSCP explorer](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_explorer.png)
 
 You are now able to move files back and forth to the cluster and create new folders for your projects
 
