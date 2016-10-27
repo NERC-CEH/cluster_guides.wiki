@@ -1,4 +1,4 @@
-[here is an internal link](daisy-chaining-jags-models)
+[here is an internal link](user-content-daisy-chaining-jags-models)
 
 # Getting an account on Cirrus
 
