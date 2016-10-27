@@ -1,4 +1,19 @@
-[here is an internal link](user-content-daisy-chaining-jags-models)
+# Contents
+
+[Getting an account on Cirrus](#getting-an-account-on-cirrus)
+[Connecting to Cirrus using Putty](#connecting-to-cirrus-using-putty)
+[Getting files to Cirrus using WinSCP](#getting-files-to-cirrus-using-winscp)
+[Writing R code for Cirrus](#writing-r-code-for-cirrus)
+  [Need more memory?](#need-more-memory?)
+  [Need to parallelise?](#need-to-parallelise?)
+[Writing a job script for Cirrus](#writing-a-job-script-for-cirrus)
+[Etiquette on Cirrus](#etiquette-on-Cirrus)
+  [Booking time](#booking-time)
+[Submitting a job to Cirrus](#submitting-a-job-to-cirrus)
+[Useful tricks and tips](#useful-tips-and-tricks)
+  [Daisy-chaining JAGS models](#daisy-chaining-jags-models)
+  [Helpful linux commands](#helpful-linux-commands)
+  [Creating custom commands with .bashrc](#creating-custom-commands-with-.bashrc)
 
 # Getting an account on Cirrus
 
