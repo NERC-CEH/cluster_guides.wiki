@@ -1,3 +1,5 @@
+[here is an internal link](daisy-chaining-jags-models)
+
 # Getting an account on Cirrus
 
 Contact CCS to get your login details for Cirrus. These are seperate credentials from your normal unix and windows accounts. wlhelp@ceh.ac.uk or 2317.
@@ -51,6 +53,121 @@ You are now able to move files back and forth to the cluster and create new fold
 # Useful tricks and tips
 
 ## Daisy-chaining JAGS models
+
+When you run a normal Chain it will run all iterations in sequnce until the required number of iterations are complete. This might take a very long time to do and can crash after a number of iterations if the data object becomes too large. One way to address this is to run a daisy-chain. This is when you run a smaller number of interations, save the outputs and then restart the chain for another small number of interations. In this way you can breack up a run of 20,000 iterations into 4 x 5000 iteration chuncks for example. This method might be particularly useful if you chains are rashing after a certain number of iterations or if your iterations take too long (ie hitting the walltime limit)
+
+This first function controls the daisy chain. It feeds teh results of one daisy into the next and decides once it has completed the required number of iterations
+
+```r
+# A function for running occupancy models in serial updates or ‘daisy chains’
+
+# rdataFile - An R object containing a jags object, or the path to such
+# an object (.rdata file containing an object called “out”).  This should
+# be created by running a short run of your desired model (e.g. 100 iterations).
+# total.it - The total number of iterations you want to do.
+# outDir - The directory where the intermediate outputs will be saved.
+# by.it - The length of each ‘daisy’ (‘by iterations’)
+# n.thin - Thinning factor.
+# quiet - Should progress be written to console.
+
+daisyChain <- function(rdataFile, total.t = 1000, outDir = getwd(), 
+		by.it = 100, n.thin = 3, quiet = TRUE){
+
+tot <- 0
+
+# This while statement could be changed to assess some other
+# parameter such as Rhat
+
+while(tot < total.it){
+
+chain_out <- daisy(rdataFile = rdataFile, outDir = outDir, 
+		n.iter = by.it, n.thin = n.thin,
+		total.it = total.it, quiet = TRUE)
+
+tot <- chain_out$tot.it
+rdataFile <- chain_out$out
+
+}
+
+return(chain_out$out)
+
+}
+```
+
+The Second function controls the individual daisy sections
+
+```r
+
+daisy <- function(rdataFile, outDir = getwd(),
+                  n.iter = 100, n.thin = 3,
+                  total.it, quiet = TRUE){
+  
+  if(is.character(rdataFile)){
+    load(file = rdataFile) #out
+    obj <- FALSE
+  } else { #its an object
+    out <- rdataFile
+    if('filename' %in% names(out)){
+      rdataFile <- out$filename  
+   } else { # make up a name
+   	   rdataFile <- paste0(paste(out$SPP_NAME,
+                                gsub('.txt$', '', tolower(basename(out$model.file))),
+                                sep = '_'),
+                          '.rdata')
+      	rdataFile <- file.path(outDir, rdataFile)
+   }
+    
+    obj <- TRUE
+
+
+  }
+  
+  cat('Loaded', out$n.iter, 'iterations... ')
+  
+  if((out$n.iter + n.iter) > total.it) n.iter <- total.it - out$n.iter
+  
+  # didn't work before this module is loaded - sparta versions include deviance which needs this
+  load.module("dic")
+  
+  # If we have loaded the file we need to recompile it.
+  if(!obj){
+    if(quiet){
+      cat('compiling... ')
+      invisible(capture.output(R2jags:::recompile.rjags(out, progress.bar = 'none')))
+    } else {
+      R2jags:::recompile.rjags(out)
+    }
+  }
+  
+  new_out <- R2jags:::update.rjags(out,
+                                   n.iter = n.iter,
+                                   n.thin = n.thin)
+  
+  new_out$SPP_NAME <- out$SPP_NAME
+  new_out$min_year <- out$min_year
+  new_out$max_year <- out$max_year
+  
+  out <- new_out
+  
+  cat('output', out$n.iter, '\n')
+  
+  # remove iterations count from file name
+  rdataFile <- gsub('_it[0-9]+', '', rdataFile)
+  
+  out$filename <- gsub('.rdata$',
+                       paste('_it', out$n.iter, '.rdata', sep = ''),
+                       rdataFile)
+  
+  save(out, file = gsub('.rdata$',
+                        paste('_it', out$n.iter, '.rdata', sep = ''),
+                        rdataFile))
+  return(list(out = out,
+              tot.it = out$n.iter,
+              filename = gsub('.rdata$',
+                              paste('_it', out$n.iter, '.rdata', sep = ''),
+                              rdataFile)))
+}
+```
 
 ## Helpful linux commands
 
