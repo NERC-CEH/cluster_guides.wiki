@@ -14,6 +14,8 @@
 
 # Etiquette on Cirrus
 
+## Booking time
+
 # Submitting a job to Cirrus
 
 # Useful tricks and tips
