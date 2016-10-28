@@ -2,7 +2,7 @@ Welcome to the Cluster Guides. Use the links on the right to take you to the inf
 
 There are three cluster systems available to staff at CEH
 
-# Cirrus 
+# (Cirrus)[https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus] 
 
 Cirrus is based in Wallingford, it has XX nodes (X with X cpus and X with X CPUs)
 
