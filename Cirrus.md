@@ -3,7 +3,7 @@
 * [Getting an account on Cirrus](#getting-an-account-on-cirrus)
 * [Connecting to Cirrus using Putty](#connecting-to-cirrus-using-putty)
 * [Getting files to Cirrus using WinSCP](#getting-files-to-cirrus-using-winscp)
-* [What is Cirrus](#what-is-cirrus)
+* [What is Cirrus?](#what-is-cirrus)
 * [Writing R code for Cirrus](#writing-r-code-for-cirrus)
     * [Need more memory?](#need-more-memory)
     * [Need to parallelise?](#need-to-parallelise)
@@ -69,9 +69,9 @@ You can find out more information on the [Cirrus web interface](https://cirrus.n
 
 Writing R code to run on Cirrus does not need to be complicated and in most cases only requires a few small changes to the code that you have written to work on your own computer. There are ususally two reasons you have come to use te cluster:
 
-1. *You need more memory* - The data you are working with, or the model you are using is large and on your PC you experience crashes, error messages relating to memory, or you computer becomes so slow you can't do anything else with it. Your first step should always be to think about how you can can be more efficient. Can you analyse your data in subsets? do you need all of the data (ie can you remove columns)? Are there other models you could use. If these dont work then see the section [Need more memory?](#need-more-memory)
+1. **You need more memory** - The data you are working with, or the model you are using is large and on your PC you experience crashes, error messages relating to memory, or you computer becomes so slow you can't do anything else with it. Your first step should always be to think about how you can can be more efficient. Can you analyse your data in subsets? do you need all of the data (ie can you remove columns)? Are there other models you could use. If these dont work then see the section [Need more memory?](#need-more-memory)
 
-2. *You need to parallelise* - The job you have comprises of many smaller tasks that are independent. For example you need to run an analysis on hundreds of images, thousands of species, or tens of thousands of rivers. These problems are 'parallel problems'. The cluster allows you to run hundreds of tasks in parallel, potentially offering big time savings. For more information see the section below on [Need to parallelise](#need-to-parallelise)
+2. **You need to parallelise** - The job you have comprises of many smaller tasks that are independent. For example you need to run an analysis on hundreds of images, thousands of species, or tens of thousands of rivers. These problems are 'parallel problems'. The cluster allows you to run hundreds of tasks in parallel, potentially offering big time savings. For more information see the section below on [Need to parallelise](#need-to-parallelise)
 
 ## Need more memory?
 
