@@ -3,6 +3,7 @@
 * [Getting an account on Cirrus](#getting-an-account-on-cirrus)
 * [Connecting to Cirrus using Putty](#connecting-to-cirrus-using-putty)
 * [Getting files to Cirrus using WinSCP](#getting-files-to-cirrus-using-winscp)
+* [What is Cirrus](#what-is-cirrus)
 * [Writing R code for Cirrus](#writing-r-code-for-cirrus)
     * [Need more memory?](#need-more-memory)
     * [Need to parallelise?](#need-to-parallelise)
@@ -52,9 +53,29 @@ The easiest way to get files onto Cirrus is to use a program called WinSCP
 
 You are now able to move files back and forth to the cluster and create new folders for your projects
 
+# What is Cirrus?
+
+Cirrus is a cluster computer, which you can think of as a small network of computers that can talk to eachother very quickly and have shared storage space. A cluster is made up of a master node and slave nodes. The master node is the computer in the network that is in charge and tells the other computers - slave nodes - what to do. When you login to the cluster and submit jobs this is done on the master node, your jobs are then distributed to the slave nodes to be run.
+
+Cirrus has 2 sets of slave nodes so when you come to submitt a job you will need to choose which of these two sets you want to submit to:
+
+* **r410** This slave set includes 12 computers, each with 101.5 GB RAM memory and 12 cores (a.k.a CPUs). Total 1218 GB memory, 144 cores.
+
+* **r630** This slave set includes 8 computers, each with 135.2 GB RAM memory and 16 cores. Total 1081 GB memory, 128 cores.
+
+You can find out more information on the [Cirrus web interface](https://cirrus.nwl.ac.uk/) (you will need your Cirrus login). Which slave set you want to use will largely depend on the workload on the cluster at the time.
+
 # Writing R code for Cirrus
 
+Writing R code to run on Cirrus does not need to be complicated and in most cases only requires a few small changes to the code that you have written to work on your own computer. There are ususally two reasons you have come to use te cluster:
+
+1. *You need more memory* - The data you are working with, or the model you are using is large and on your PC you experience crashes, error messages relating to memory, or you computer becomes so slow you can't do anything else with it. Your first step should always be to think about how you can can be more efficient. Can you analyse your data in subsets? do you need all of the data (ie can you remove columns)? Are there other models you could use. If these dont work then see the section [Need more memory?](#need-more-memory)
+
+2. *You need to parallelise* - The job you have comprises of many smaller tasks that are independent. For example you need to run an analysis on hundreds of images, thousands of species, or tens of thousands of rivers. These problems are 'parallel problems'. The cluster allows you to run hundreds of tasks in parallel, potentially offering big time savings. For more information see the section below on [Need to parallelise](#need-to-parallelise)
+
 ## Need more memory?
+
+
 
 ## Need to parallelise?
 
