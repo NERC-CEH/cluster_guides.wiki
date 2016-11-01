@@ -75,9 +75,80 @@ Writing R code to run on Cirrus does not need to be complicated and in most case
 
 ## Need more memory?
 
-
-
 ## Need to parallelise?
+
+If you are looking to parllelise a task you run in R the first thing you need to do is find your loop. This is the part of your code where you would normally loop through each of your tasks (e.g. species/years/rivers) in series. It is best to find the lowest level loop and parallelise across this. For example if you are modelling the distribution of 10 species for each of 10 years than you could parallelise across species, or better parallelise across species-year combinations. Paralellising at the lowest level allows you to make better use of large clusters. In the previous example if you parallelise across species you can run all 10 species in parallel speeding your code up by x10. However if you parallelised across species-year combinations you could run all these in parallel speeding up yor code by x100. 
+
+Once you have found your lowest level loop you then need to re-write the loop as a function and add some additional code to tell the cluster how to run the code. Here is an example
+
+**Original code**
+```r
+x <- 5
+
+y_master <- NULL
+
+# Here is my loop
+for(i in 1:100000){
+
+  y <- x + rnorm(1)
+  
+  y_master <- c(y_master, y)
+
+}
+```
+
+
+**Convert for cluster**
+```r
+# Example for parallelising on the Cirrus cluster
+# load snowfall library needed for running R on
+# the cluster
+library(snowfall) 
+
+# Initialise a the cluster across Cirrus nodes
+# You do not need to edit these lines
+hosts<-as.character(read.table(Sys.getenv('PBS_NODEFILE'),header=FALSE)[,1]) # read the nodes to use
+sfSetMaxCPUs(length(hosts)) # ensure that snowfall can cope with this many hosts
+sfInit(parallel=TRUE,type="MPI",cpus=length(hosts),useRscript=TRUE) # initialise the connection
+
+x <- 5
+
+# Export data to cluster - Note there is also a function sfExportAll()
+sfExport("x",local=FALSE)
+
+# If you load packages you will also need to export those
+# e.g. sfLibrary(raster)
+
+# Define you 'parallel process' as a function
+par_func <- function(i){
+  
+  # Print progress
+  # This is a handy function to write out progress to a .txt file
+  if(i %% 1000 == 0){
+    write.table(paste("Simulation",i,"has begun at ",date(),sep=""),
+                paste("/home/pywell/tomaug/Cluster_Hackathon/progress.txt",sep=""),
+                append=TRUE,col.names=FALSE,row.names=FALSE,quote=FALSE)
+  }
+
+  y <- x + rnorm(1)
+  
+  return(y)
+
+}
+
+# Distribute the simulations, automatically allows for load balancing
+r <- sfClusterApplyLB(1:100000, par_func)
+
+# The returned object is a list of whatever is returned by par_fun, in this case one number a time
+# but this could easily be dataframes, models, graphs.... any robject can be put in a list
+
+r <- unlist(r) #here we use unlist to convert out list to a vector (this won't work with more complex objects)
+write.table(r,paste("/home/pywell/tomaug/Cluster_Hackathon/test_output.txt",sep=""),append=TRUE,col.names=TRUE,row.names=FALSE)
+
+# Stop snowfall connection
+sfStop()
+```
+
 
 # Writing a job script for Cirrus
 
