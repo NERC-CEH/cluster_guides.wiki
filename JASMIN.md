@@ -7,7 +7,7 @@
 * [Writing R code for LOTUS](#writing-r-code-for-lotus)
   * [R script](#r-script)
   * [Job file](#job-file)
-    * [Job arrays](#Job-arrays)
+    * [Job arrays](#job-arrays)
     * [Understanding queues](#understanding-queues)
     * [Job options](#job-options)
 * [Tips and tricks](#tips-and-tricks)
