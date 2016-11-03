@@ -4,11 +4,11 @@ There are three cluster systems available to staff at CEH
 
 # [Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus)
 
-[Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus) is based in Wallingford, it has 20 nodes (8 with 16 cpus and 12 with 12 CPUs)
+[Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus) is based in Wallingford, it has 20 nodes (8 with 16 CPUs and 12 with 12 CPUs)
 
-# Nemisis
+# [Nemisis](http://intranet.ceh.ac.uk/infrastructure/computing-services/guides-and-information/modelling-cpu-intensive-computing/nemesis-unix-cluster)
 
-Nemesis is based in Edinburgh
+[Nemesis](http://intranet.ceh.ac.uk/infrastructure/computing-services/guides-and-information/modelling-cpu-intensive-computing/nemesis-unix-cluster) is based in Edinburgh, it has 16 nodes each with 16 CPUs. [Nemesis](http://intranet.ceh.ac.uk/infrastructure/computing-services/guides-and-information/modelling-cpu-intensive-computing/nemesis-unix-cluster) is slightly larger that [Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus) both in terms of CPUs and memory.
 
 # [JASMIN](https://github.com/NERC-CEH/cluster_guides/wiki/JASMIN)
 
