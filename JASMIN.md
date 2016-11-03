@@ -53,9 +53,9 @@ Then select the SSH key which you [created earlier](#ssh-keys)
 
 WinSCP is a tool for moving files between your computer and the JASMIN data-servers.
 
-1. Download and install WinSCP from <https://winscp.net/eng/download.php>
+1 - Download and install WinSCP from <https://winscp.net/eng/download.php>
 
-2. Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'jasmin-xfer1.ceda.ac.uk' on port '22' and add your username. Once this is complete you can save this for the future by pressing save. Make sure pagent is running with your SSH key loaded then press login to create the connection.
+2 - Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'jasmin-xfer1.ceda.ac.uk' on port '22' and add your username. Once this is complete you can save this for the future by pressing save. Make sure pagent is running with your SSH key loaded then press login to create the connection.
 
 ![jasmin winscp1](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin1.png)
 
@@ -65,7 +65,7 @@ If you do not have pagent running, or your SSH key is not recognised you will ge
 
 Make sure [pagent](#pagent) is running, and your key is loaded. Also make sure that your key is correct in your [My CEDA account](#ssh-keys)
 
-3. When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on JASMIN. Your space on JASMIN is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off Cirrus. 
+3 - When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on JASMIN. Your space on JASMIN is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off Cirrus. 
 
 ![jasmin WinSCP explorer](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin_explorer.png)
 
