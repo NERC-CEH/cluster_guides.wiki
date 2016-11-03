@@ -12,6 +12,6 @@ There are three cluster systems available to staff at CEH
 
 # [JASMIN](https://github.com/NERC-CEH/cluster_guides/wiki/JASMIN)
 
-[JASMIN](https://github.com/NERC-CEH/cluster_guides/wiki/JASMIN) is a large computer resource based at the Harwell campus, near Didcot. The [JASMIN](https://github.com/NERC-CEH/cluster_guides/wiki/JASMIN) computing resource includes the LOTUS cluster as well as an unmanaged cloud where you can create your own virtual machines.
+[JASMIN](https://github.com/NERC-CEH/cluster_guides/wiki/JASMIN) is a large computer resource based at the Harwell campus, near Didcot. The [JASMIN](https://github.com/NERC-CEH/cluster_guides/wiki/JASMIN) computing resource includes the LOTUS cluster as well as an unmanaged cloud where you can create your own virtual machines. Lotus is approximately 10 times the size of cirrus.
 
 
