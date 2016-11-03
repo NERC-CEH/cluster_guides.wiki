@@ -15,7 +15,7 @@
 
 # What is JASMIN
 
-JASMIN in a large computer system based in Harwell. JASMIN is made up of a number of different computing facilities one of which is the LOTUS cluster.
+JASMIN in a large computer system based in Harwell. JASMIN is made up of a number of different computing facilities one of which is the LOTUS cluster. This help documentation focuses mainly on LOTUS.
 
 From the [JASMIN website](http://www.jasmin.ac.uk/what-is-jasmin/), "*The JASMIN facility is a 'super-data-cluster' which delivers infrastructure for data analysis. In technical terms it is half super-computer and half data-centre and as such provides a globally unique computational environment. JASMIN is funded by the Natural Environment Research Council (NERC) and the UK Space Agency (UKSA) and delivered by the Science and Technology Facilities Council.*"
 
@@ -27,7 +27,19 @@ Details on how to apply for a CEDA account, and subsequently a JASMIN account ca
 
 # Connecting to JASMIN with Putty and WinSCP
 
+Connecting to JASMIN and LOTUS is relatively straight forward from a computer that is in CEH. If you try to connect form an outside computer you will get an error message like "*Server unexpectedly closed network connection*". When using JASMIN you will need to set up SSH keys. This is like a password, but your computer takes care of it rather than you having to remembering it. To get an SSH key working you need to create it on your computer and then let JASMIN know what it is. 
+
+## SSH keys
+
+1. The first step is to create an SSH key, to do this follow these instructions - <www.jasmin.ac.uk/workflow/ssh-keys/ssh-key-windows/>
+
+2. Second, register the key you created with your *My CEDA* account - <http://www.jasmin.ac.uk/workflow/ssh-keys/registering-your-ssh-key/>
+
+3. Finally you want to add your key to Pagent (see below)
+
 ## Pagent (required)
+
+Pagent is a piece of software that looks after your SSH keys and hands them over to servers as and when they are requested. You can [download Pagent here](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). 
 
 ## WinSCP
 
