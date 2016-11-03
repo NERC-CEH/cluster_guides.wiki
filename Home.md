@@ -4,7 +4,7 @@ There are three cluster systems available to staff at CEH
 
 # [Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus)
 
-[Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus) is based in Wallingford, it has XX nodes (X with X cpus and X with X CPUs)
+[Cirrus](https://github.com/NERC-CEH/cluster_guides/wiki/Cirrus) is based in Wallingford, it has 20 nodes (8 with 16 cpus and 12 with 12 CPUs)
 
 # Nemisis
 
