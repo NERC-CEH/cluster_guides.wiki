@@ -41,6 +41,10 @@ Connecting to JASMIN and LOTUS is relatively straight forward from a computer th
 
 Pagent is a piece of software that looks after your SSH keys and hands them over to servers as and when they are requested. You can [download Pagent here](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). 
 
+Once you have downloaded and installed pagent launch the program - you will need to do this every time before connecting to JASMIN - and click 'Add Key'
+
+
+
 ## WinSCP
 
 ## Putty
