@@ -43,7 +43,11 @@ Pagent is a piece of software that looks after your SSH keys and hands them over
 
 Once you have downloaded and installed pagent launch the program - you will need to do this every time before connecting to JASMIN - and click 'Add Key'
 
+![Pagent dialogue](https://github.com/NERC-CEH/cluster_guides/blob/master/images/pagent_dialogue.png)
 
+Then select the SSH key which you [created earlier](#ssh-keys)
+
+![add SSH](https://github.com/NERC-CEH/cluster_guides/blob/master/images/addSSH.png)
 
 ## WinSCP
 
