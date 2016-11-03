@@ -73,6 +73,30 @@ You are now able to move files back and forth to JASMIN and create new folders f
 
 ## Putty
 
+Putty is a tool for connecting to other machines. This will open up window that shows you the console on LOTUS which will let you submit jobs.
+
+1. Download and install putty <http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html>
+
+2. Open Putty and enter "<USERNAME>@jasmin-login1.ceda.ac.uk" in the host name field, putting your username before the '@' symbol. Make sure the connection type is SSH
+
+![putty_jasmin](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin2.png)
+
+3. Navigate the menus on the left-hand side to Connection > SSH > Auth and check the box that says 'Allow agent forwarding'. In the same section select your SSH key in the browse box
+
+![putty_jasmin](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin1.png)
+
+4. You can save these setting for the future by going back to the session screen and clicking 'save'
+
+5. Click 'Open' to connect and you should see the following console
+
+![jasmin_console](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin_console1.png)
+
+6. You are now on the jasmin login server. You can tell which machine you are on be the text the left of the cursor, above it reads 'jasmin-login1'. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk'. If this does not work, or you keep getting asked for a password this is because your SSH key is not working properly. Ensure Pagent is running and your SSH key is loaded in Pagent, also check that you have turned on agent forwarding (see step 3). If successful you should now see this console
+
+IMAGE HERE
+
+7. You are now ready to start submitting jobs to LOTUS
+
 # Writing R code for LOTUS
 
 ## R script
