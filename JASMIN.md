@@ -65,7 +65,7 @@ If you do not have pagent running, or your SSH key is not recognised you will ge
 
 Make sure [pagent](#pagent) is running, and your key is loaded. Also make sure that your key is correct in your [My CEDA account](#ssh-keys)
 
-3 - When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on JASMIN. Your space on JASMIN is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off Cirrus. 
+3 - When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on JASMIN. Your space on JASMIN is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off JASMIN. 
 
 ![jasmin WinSCP explorer](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin_explorer.png)
 
