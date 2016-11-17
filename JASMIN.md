@@ -31,7 +31,7 @@ Connecting to JASMIN and LOTUS is relatively straight forward from a computer th
 
 ## SSH keys
 
-1. The first step is to create an SSH key, to do this follow these instructions - <www.jasmin.ac.uk/workflow/ssh-keys/ssh-key-windows/>
+1. The first step is to create an SSH key, to do this follow these instructions - <http://www.jasmin.ac.uk/workflow/ssh-keys/ssh-key-windows/>
 
 2. Second, register the key you created with your *My CEDA* account - <http://www.jasmin.ac.uk/workflow/ssh-keys/registering-your-ssh-key/>
 
