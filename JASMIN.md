@@ -252,6 +252,7 @@ Here is an example
 #BSUB -q short-serial
 #BSUB -n 1
 #BSUB -W 01:00
+#BSUB -R "rusage[mem=4000]"
 #BSUB -J Test_R_Job
 #BSUB -oo R-%J-%I.o
 #BSUB -eo R-%J-%I.e
@@ -262,6 +263,7 @@ R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "consol
 * `-q short-serial` - I want my job to go to the short-serial queue
 * `-n 1` - My job needs 1 core/cpu
 * `-W 01:00` - My job will take 1 minute, if it takes longer than this terminate it [01:01:00:00 = 1 day and 1 hour]
+* `-R "rusage[mem=4000]"` - My jobs each need 4000Mb (4GB) of RAM (memory). This is actually the default so this line could be omitted. If you need more that 4GB this line must be included, specifying the amount you need
 * `-J Test_R_Job[1-1000]` - Call my job 'Test_R_Job' and make it a 'job array'
 * `-oo R-%J-%I.o` and `-eo R-%J-%I.e` - Write out two different log files to help debugging
 * `module add R/3.2.1` - Load other programmes/modules that my script needs
@@ -281,8 +283,6 @@ Job arrays are how you create your parallel jobs and pass the index values to yo
 ### Wall times
 
 Wall times specify how long your job will take. In the case of a job array this is the time for each job not the entire job array. If you job exceeds the wall time it will be terminated by the system, so you might think to give your job a very long wall time but this is not usually a good idea as the longer your wall time the lower priority the scheduler is going to give your job. It is best to specify your wall time as the shortest time in which you are 100% confident you job will finish. Note also that different queues have limits on wall time (see below)
-
-### Specifying memory needs
 
 ### Understanding queues
 
