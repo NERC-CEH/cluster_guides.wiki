@@ -260,24 +260,41 @@ R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "consol
 ```
 
 * `-q short-serial` - I want my job to go to the short-serial queue
-* '-n 1' - My job needs 1 core/cpu
-* '-W 01:00' - My job will take 1 minute, if it takes longer than this terminate it [01:01:00:00 = 1 day and 1 hour]
+* `-n 1` - My job needs 1 core/cpu
+* `-W 01:00` - My job will take 1 minute, if it takes longer than this terminate it [01:01:00:00 = 1 day and 1 hour]
 * `-J Test_R_Job[1-1000]` - Call my job 'Test_R_Job' and make it a 'job array'
 * `-oo R-%J-%I.o` and `-eo R-%J-%I.e` - Write out two different log files to help debugging
 * `module add R/3.2.1` - Load other programmes/modules that my script needs
-* 'R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "console${LSB_JOBINDEX}.Rout"' - Run my R script passing the index of the job-array. Don't load any previous R sessions and don't save the R session. Save the console output for debugging in a file named with the index of the job-array.
+* `R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "console${LSB_JOBINDEX}.Rout"` - Run my R script passing the index of the job-array. Don't load any previous R sessions and don't save the R session. Save the console output for debugging in a file named with the index of the job-array.
 
-There are a couple of things to note here, for more infomation visit the [Lotus help pages](http://help.ceda.ac.uk/article/113-submit-jobs).
+There are a couple of things to note here, see below, for more information visit the [Lotus help pages](http://help.ceda.ac.uk/article/113-submit-jobs).
 
 ### Job arrays
 
+Job arrays are how you create your parallel jobs and pass the index values to your R script.
+
+`job_name[1-1000]` - Specifies a job array containing 1000 jobs with index values 1, 2, 3 ... 1000
+`job_name[1-1000:10]` - The `:10` specifies the step between each index value. This will result in a job array containing 99 jobs; 1, 11, 21, ... 991
+`job_name[1,3-5,76]` - This will submit custom values; 1, 3, 4, 5, 76
+`job_name[1-1000]%20` - This is as the first example but a maximum of 20 jobs will be run at any one time
+
 ### Wall times
+
+Wall times specify how long your job will take. In the case of a job array this is the time for each job not the entire job array. If you job exceeds the wall time it will be terminated by the system, so you might think to give your job a very long wall time but this is not usually a good idea as the longer your wall time the lower priority the scheduler is going to give your job. It is best to specify your wall time as the shortest time in which you are 100% confident you job will finish. Note also that different queues have limits on wall time (see below)
 
 ### Specifying memory needs
 
 ### Understanding queues
 
-### Job options
+Queues are in place to ensure that your job is given the correct priority. Lotus has 5 main queues:
+
+`short-serial`
+`long-serial`
+`par-single`
+`par-multi`
+`high-mem`
+
+You can find out more information [on the Lotus pages](http://help.ceda.ac.uk/article/274-lotus-queues). In general you are likely to use `short-serial` for parallel problems and `high-mem` for memory problems. The `par-` queues are for parallel jobs where your tasks need to talk with one another.
 
 # Tips and tricks
 
