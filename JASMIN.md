@@ -93,17 +93,187 @@ Putty is a tool for connecting to other machines. This will open up window that 
 
 6. You are now on the jasmin login server. You can tell which machine you are on be the text the left of the cursor, above it reads 'jasmin-login1'. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk'. If this does not work, or you keep getting asked for a password this is because your SSH key is not working properly. Ensure Pagent is running and your SSH key is loaded in Pagent, also check that you have turned on agent forwarding (see step 3). If successful you should now see this console
 
-IMAGE HERE
+![jasmin_console2](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin_console2.png)
 
 7. You are now ready to start submitting jobs to LOTUS
 
 # Writing R code for LOTUS
 
-## R script
+Writing R code to run on LOTUS does not need to be complicated and in most cases only requires a few small changes to the code that you have written to work on your own computer. There are usually two reasons you have come to use the cluster:
+
+You need more memory - The data you are working with, or the model you are using is large and on your PC you experience crashes, error messages relating to memory, or you computer becomes so slow you can't do anything else with it. Your first step should always be to think about how you can be more efficient. Can you analyse your data in subsets? Do you need all of the data (i.e. can you remove columns)? Are there other models you could use. If these don't work, carry on reading.
+
+You need to parallelise - The job you have comprises of many smaller tasks that are independent. For example you need to run an analysis on hundreds of images, thousands of species, or tens of thousands of rivers. These problems are 'parallel problems'. The cluster allows you to run hundreds of tasks in parallel, potentially offering big time savings. 
+
+If you are looking to parllelise a task you run the first thing you need to do is find your loop. This is the part of your code where you would normally loop through each of your tasks (e.g. species/years/rivers) in series. It is best to find the lowest level loop and parallelise across this. For example if you are modelling the distribution of 10 species for each of 10 years than you could parallelise across species, or better parallelise across species-year combinations. Paralellising at the lowest level allows you to make better use of large clusters. In the previous example if you parallelise across species you can run all 10 species in parallel speeding your code up by x10. However if you parallelised across species-year combinations you could run all these in parallel speeding up your code by x100.
+
+## An R example
+
+Here is a very simple example in R. This is what your script might look like already: you have an analysis and at some point you have a loop that applies a method multiple times, each being independent of the others.
+
+```r
+x <- 5
+
+y_master <- NULL
+
+# Here is my loop
+for(i in 1:100000){
+
+  y <- (x * i) + rnorm(1)
+
+  y_master <- c(y_master, y)
+
+}
+
+write.csv(y_master, file = 'myresults.csv')
+```
+
+We need to make a few changes to this script to make it work with the job system on Lotus. Firstly the R script needs to be set up to run *one* task rather than all the tasks. To choose which task we are doing we will use an index file which is passed to the R script from the job scheduler. We will come back to this index in a momen but for now this is the R code you need to add to access it.
+
+```r
+index <- as.numeric(commandArgs(trailingOnly = TRUE))[1]
+```
+
+Now that I have the index I can re-write the code above to include this and use it to choose the task to run. I will also include a line at the end to close the R session and instead of writing out all of the results at once I am now going to write the data out to file as we go.
+
+```r
+index <- as.numeric(commandArgs(trailingOnly = TRUE))[1]
+
+x <- 5
+
+y_master <- NULL
+
+i <- 1:100000[index]
+
+y <- (x * i) + rnorm(1)
+
+write.csv(y, file = 'myresults.csv', append = TRUE)
+
+quit(save = 'no', runLast = FALSE)
+```
+
+This is a trivial example but hopefully it gives you an idea of how you should re-write your code. Here is a slightly more complex example to highlight a few more points. In this code I am running models for UK ant species.
+
+* You can use the index value to read in parameters from a csv, as I do here. You could also use this to read in elements from a list in R.
+* You load packages just as you would normally
+* You can source code that is in your work-space and save files, just as you would on your own PC
+* Add in `print` and `str` calls on important object as this will help with debugging
+
+```r
+# load required libraries
+require(sparta);
+require(R2jags);
+require(LearnBayes);
+require(lattice);
+require(reshape2)
+
+# location of dataset and output location
+data_dir <-"data"
+
+### SET A NEW OUTPUT FOLDER FOR TESTING ###
+output_folder <- 'output'
+
+### read in the data file
+load(paste(data_dir, "/", 'Ants_150709_Cleaned_Data.rdata', sep = ""))
+
+# Get job index
+index <- as.numeric(commandArgs(trailingOnly = TRUE))[1]
+str(index)
+
+parameters <- read.csv('roster.csv')[index,]
+print(parameters)
+
+if(parameters$start == 1){
+  
+  ###  First organise data into visits
+  visitData <- formatOccData(taxa = taxa_data$CONCEPT,
+                             site = taxa_data$TO_GRIDREF,
+                             time_period = taxa_data$TO_STARTDATE)
+  # Run the model
+  out <- occDetFunc(taxa_name = as.character(parameters$species),
+                    occDetdata = visitData$occDetdata,
+                    spp_vis = visitData$spp_vis,
+                    write_results = FALSE,
+                    n_chains = 1, 
+                    n_iterations = length(parameters$start:parameters$end), 
+                    burnin = 0, 
+                    thinning = 3,
+                    nyr = 2,
+                    modeltype = c('sparta'))  
+  
+  # save the output
+  save(out, file = file.path(output_folder,
+                             paste0(paste(parameters$species,
+                                          parameters$end,
+                                          parameters$chain,
+                                          sep = '_'),
+                                    '.rdata')))
+} else {
+  
+  source('daisy_chain_functions.R')
+  
+  # get the path to the previous output
+  filename <- file.path(output_folder,
+                        paste0(paste(parameters$species,
+                                     parameters$start - 1,
+                                     parameters$chain,
+                                     sep = '_'),
+                               '.rdata'))
+  # run the daisy
+  out <- daisy(rdataFile = filename,
+        outDir = output_folder,
+        filename = paste0(paste(parameters$species,
+                                parameters$end,
+                                parameters$chain,
+                                sep = '_'),
+                          '.rdata'),
+        n.iter = length(parameters$start:parameters$end),
+        n.thin = 3,
+        total.it = NULL,
+        quiet = FALSE)
+  
+}
+
+quit(save = 'no', runLast = FALSE)
+```
+
+Once you have an R script ready to run you need to create a [job script](#job-file)
+
+## A python example
 
 ## Job file
 
+A job file tells the job scheduler about your job, this includes information about how long your job will take, how many processors you need, how much memory you need and which queue you are submitting to.
+
+Here is an example
+
+```
+#!/bin/bash
+#BSUB -q short-serial
+#BSUB -n 1
+#BSUB -W 01:00
+#BSUB -J Test_R_Job
+#BSUB -oo R-%J-%I.o
+#BSUB -eo R-%J-%I.e
+module add R/3.2.1 
+R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "console${LSB_JOBINDEX}.Rout"
+```
+
+* `-q short-serial` - I want my job to go to the short-serial queue
+* '-n 1' - My job needs 1 core/cpu
+* '-W 01:00' - My job will take 1 minute, if it takes longer than this terminate it [01:01:00:00 = 1 day and 1 hour]
+* `-J Test_R_Job[1-1000]` - Call my job 'Test_R_Job' and make it a 'job array'
+* `-oo R-%J-%I.o` and `-eo R-%J-%I.e` - Write out two different log files to help debugging
+* `module add R/3.2.1` - Load other programmes/modules that my script needs
+* 'R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "console${LSB_JOBINDEX}.Rout"' - Run my R script passing the index of the job-array. Don't load any previous R sessions and don't save the R session. Save the console output for debugging in a file named with the index of the job-array.
+
+There are a couple of things to note here, for more infomation visit the [Lotus help pages](http://help.ceda.ac.uk/article/113-submit-jobs).
+
 ### Job arrays
+
+### Wall times
+
+### Specifying memory needs
 
 ### Understanding queues
 
