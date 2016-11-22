@@ -43,7 +43,7 @@ The easiest way to get files onto Cirrus is to use a program called WinSCP
 
 1. Download and install WinSCP from <https://winscp.net/eng/download.php>
 
-2. Open WinSCP and select new site fro the left hand pane. On the right select protocol 'SFTP', set the host name to 'cirrus' on port '22' and add your username and password. Once this is complete you can save this for the future by pressing save. Press login to create the connection to Cirrus.
+2. Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'cirrus' on port '22' and add your username and password. Once this is complete you can save this for the future by pressing save. Press login to create the connection to Cirrus.
 
 ![winscp console](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_console.png)
 
@@ -57,7 +57,7 @@ You are now able to move files back and forth to the cluster and create new fold
 
 Cirrus is a cluster computer, which you can think of as a small network of computers that can talk to eachother very quickly and have shared storage space. A cluster is made up of a master node and slave nodes. The master node is the computer in the network that is in charge and tells the other computers - slave nodes - what to do. When you login to the cluster and submit jobs this is done on the master node, your jobs are then distributed to the slave nodes to be run.
 
-Cirrus has 2 sets of slave nodes so when you come to submitt a job you will need to choose which of these two sets you want to submit to:
+Cirrus has 2 sets of slave nodes so when you come to submit a job you will need to choose which of these two sets you want to submit to:
 
 * **r410** This slave set includes 12 computers, each with 101.5 GB RAM memory and 12 cores (a.k.a CPUs). Total 1218 GB memory, 144 cores.
 
@@ -67,9 +67,9 @@ You can find out more information on the [Cirrus web interface](https://cirrus.n
 
 # Writing R code for Cirrus
 
-Writing R code to run on Cirrus does not need to be complicated and in most cases only requires a few small changes to the code that you have written to work on your own computer. There are ususally two reasons you have come to use te cluster:
+Writing R code to run on Cirrus does not need to be complicated and in most cases only requires a few small changes to the code that you have written to work on your own computer. There are ususally two reasons you have come to use the cluster:
 
-1. **You need more memory** - The data you are working with, or the model you are using is large and on your PC you experience crashes, error messages relating to memory, or you computer becomes so slow you can't do anything else with it. Your first step should always be to think about how you can can be more efficient. Can you analyse your data in subsets? do you need all of the data (ie can you remove columns)? Are there other models you could use. If these dont work then see the section [Need more memory?](#need-more-memory)
+1. **You need more memory** - The data you are working with, or the model you are using is large and on your PC you experience crashes, error messages relating to memory, or your computer becomes so slow you can't do anything else with it. Your first step should always be to think about how you can can be more efficient. Can you analyse your data in subsets? do you need all of the data (ie can you remove columns)? Are there other models you could use. If these dont work then see the section [Need more memory?](#need-more-memory)
 
 2. **You need to parallelise** - The job you have comprises of many smaller tasks that are independent. For example you need to run an analysis on hundreds of images, thousands of species, or tens of thousands of rivers. These problems are 'parallel problems'. The cluster allows you to run hundreds of tasks in parallel, potentially offering big time savings. For more information see the section below on [Need to parallelise](#need-to-parallelise)
 
@@ -77,9 +77,9 @@ Writing R code to run on Cirrus does not need to be complicated and in most case
 
 ## Need to parallelise?
 
-If you are looking to parllelise a task you run in R the first thing you need to do is find your loop. This is the part of your code where you would normally loop through each of your tasks (e.g. species/years/rivers) in series. It is best to find the lowest level loop and parallelise across this. For example if you are modelling the distribution of 10 species for each of 10 years than you could parallelise across species, or better parallelise across species-year combinations. Paralellising at the lowest level allows you to make better use of large clusters. In the previous example if you parallelise across species you can run all 10 species in parallel speeding your code up by x10. However if you parallelised across species-year combinations you could run all these in parallel speeding up yor code by x100. 
+If you are looking to parllelise a task you run in R the first thing you need to do is find your loop. This is the part of your code where you would normally loop through each of your tasks (e.g. species/years/rivers) in series. It is best to find the lowest level loop and parallelise across this. For example if you are modelling the distribution of 10 species for each of 10 years than you could parallelise across species, or better parallelise across species-year combinations. Paralellising at the lowest level allows you to make better use of large clusters. In the previous example if you parallelise across species you can run all 10 species in parallel speeding your code up by x10. However if you parallelised across species-year combinations you could run all these in parallel speeding up your code by x100. 
 
-Once you have found your lowest level loop you then need to re-write the loop as a function and add some additional code to tell the cluster how to run the code. Here is an example
+Once you have found your lowest level loop you then need to re-write the loop as a function and add some additional code to tell the cluster how to run the code. Here is an example:
 
 **Original code**
 ```r
@@ -119,7 +119,7 @@ sfExport("x",local=FALSE)
 # If you load packages you will also need to export those
 # e.g. sfLibrary(raster)
 
-# Define you 'parallel process' as a function
+# Define your 'parallel process' as a function
 par_func <- function(i){
   
   # Print progress
@@ -140,7 +140,7 @@ par_func <- function(i){
 r <- sfClusterApplyLB(1:100000, par_func)
 
 # The returned object is a list of whatever is returned by par_fun, in this case one number a time
-# but this could easily be dataframes, models, graphs.... any robject can be put in a list
+# but this could easily be dataframes, models, graphs.... any r object can be put in a list
 
 r <- unlist(r) #here we use unlist to convert out list to a vector (this won't work with more complex objects)
 write.table(r,paste("/home/pywell/tomaug/Cluster_Hackathon/test_output.txt",sep=""),append=TRUE,col.names=TRUE,row.names=FALSE)
@@ -162,9 +162,9 @@ sfStop()
 
 ## Daisy-chaining JAGS models
 
-When you run a normal Chain it will run all iterations in sequnce until the required number of iterations are complete. This might take a very long time to do and can crash after a number of iterations if the data object becomes too large. One way to address this is to run a daisy-chain. This is when you run a smaller number of interations, save the outputs and then restart the chain for another small number of interations. In this way you can breack up a run of 20,000 iterations into 4 x 5000 iteration chuncks for example. This method might be particularly useful if you chains are rashing after a certain number of iterations or if your iterations take too long (ie hitting the walltime limit)
+When you run a normal Chain it will run all iterations in sequnce until the required number of iterations are complete. This might take a very long time to do and can crash after a number of iterations if the data object becomes too large. One way to address this is to run a daisy-chain. This is when you run a smaller number of interations, save the outputs and then restart the chain for another small number of interations. In this way you can breack up a run of 20,000 iterations into 4 x 5000 iteration chunks for example. This method might be particularly useful if your chains are crashing after a certain number of iterations or if your iterations take too long (ie hitting the walltime limit)
 
-This first function controls the daisy chain. It feeds teh results of one daisy into the next and decides once it has completed the required number of iterations
+This first function controls the daisy chain. It feeds the results of one daisy into the next and decides once it has completed the required number of iterations
 
 ```r
 # A function for running occupancy models in serial updates or ‘daisy chains’
@@ -297,5 +297,16 @@ parallel_fun <- function(chain){
 ```
 
 ## Helpful linux commands
+
+**showq**      This will bring up a table showing the current jobs being run, idle jobs and jobs on hold.  It is a useful command to look at how busy the cluster is at that time.  This table also shows the walltime limit for each job, the date and time the job started running or the time it went in to the queue, job name and usernames are also shown to help you keep track of jobs.
+
+**qstat**      This is similar to showq, it will bring up a table with information on each job including: job ID, name of the job, the user, the run time and which queue the job has been submitted to.  This could be useful to see which queues have space available.
+
+**qsub**       This command, followed by the name of the jobfile (e.g. qsub jobfile.job) will submit your job to the cluster.  Make sure that your directory is set to where this file can be found (see below).
+
+**qdel**       This command can remove jobs from the cluster if you want to stop it before it is complete.  You follow this command with the job ID number (e.g. qdel 987654).
+
+**cd**         This can be used to set the working directory at the start of a session or to return to the home directory.  Use cd followed by the directory name to set the directory (e.g. cd my_directory/).  If you start typing the name of the directory and then press tab it will complete this input for you.   To go back to your home directory just use cd alone.
+
 
 ## Creating custom commands with .bashrc
