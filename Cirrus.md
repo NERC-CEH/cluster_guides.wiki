@@ -35,7 +35,11 @@ Putty is a tool for connecting to other machines. This will open up window that 
 
 ![Cirrus console](https://github.com/NERC-CEH/cluster_guides/blob/master/images/login_console.png)
 
-You are now connected to Cirrus and ready to start submitting jobs
+You are now connected to Cirrus and ready to start submitting jobs.
+
+4. To save time connecting, create a shortcut to Putty, right-click the shortcut icon, and choose 'Properties'. On the 'Shortcut' tab, under 'Target', type the location of the Putty program, your username, and your password, e.g.
+`\Desktop\putty.exe olipes@cirrus -pw XXXXXXX`
+where XXXXXXX is your password, and `-pw` is a flag indicating that the password follows.
 
 # Getting files to Cirrus using WinSCP
 
