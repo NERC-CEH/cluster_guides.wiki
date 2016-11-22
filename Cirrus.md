@@ -37,9 +37,9 @@ Putty is a tool for connecting to other machines. This will open up window that 
 
 You are now connected to Cirrus and ready to start submitting jobs.
 
-4. To save time connecting, create a shortcut to Putty, right-click the shortcut icon, and choose 'Properties'. On the 'Shortcut' tab, under 'Target', type the location of the Putty program, your username, and your password, e.g.
+4. To save time connecting in future, create a shortcut to Putty, right-click the shortcut icon, and choose 'Properties'. On the 'Shortcut' tab, under 'Target', type the location of the Putty program, your username, and your password, e.g.
 `\Desktop\putty.exe olipes@cirrus -pw XXXXXXX`
-where XXXXXXX is your password, and `-pw` is a flag indicating that the password follows.
+where `XXXXXXX` is your password, and `-pw` is a flag indicating that the password follows.
 
 # Getting files to Cirrus using WinSCP
 
