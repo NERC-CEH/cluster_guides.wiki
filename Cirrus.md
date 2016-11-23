@@ -312,5 +312,9 @@ parallel_fun <- function(chain){
 
 **cd**         This can be used to set the working directory at the start of a session or to return to the home directory.  Use cd followed by the directory name to set the directory (e.g. cd my_directory/).  If you start typing the name of the directory and then press tab it will complete this input for you.   To go back to your home directory just use cd alone.
 
+**Other hints and tips:**
+
+1. *up arrow* Using the up arrow on your keyboard will bring up previous commands you have used.  This can save you typing them out every time.
+
 
 ## Creating custom commands with .bashrc
