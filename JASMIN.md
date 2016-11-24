@@ -33,7 +33,7 @@ Connecting to JASMIN and LOTUS is relatively straight forward from a computer th
 
 1. The first step is to create an SSH key, to do this follow these instructions - <http://www.jasmin.ac.uk/workflow/ssh-keys/ssh-key-windows/>
 
-2. Second, register the key you created with your *My CEDA* account - <http://www.jasmin.ac.uk/workflow/ssh-keys/registering-your-ssh-key/>
+2. Second, register the key you created with your *My CEDA* account - <http://help.ceda.ac.uk/article/163-register-public-key>
 
 3. Finally you want to add your key to Pagent (see below)
 
