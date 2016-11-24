@@ -23,7 +23,7 @@ From the [JASMIN website](http://www.jasmin.ac.uk/what-is-jasmin/), "*The JASMIN
 
 To get access to JASMIN, and any of the computer resources within it, you must first get a CEDA (Centre for Environmental Data Analysis) account. Once you have a CEDA account you can then apply to use JASMIN (a little complicated, I know).
 
-Details on how to apply for a CEDA account, and subsequently a JASMIN account can be found here: <http://www.jasmin.ac.uk/workflow/> (1 - [Get a CEDA account](http://www.jasmin.ac.uk/workflow/get-ceda-account/); 2 - [Get a JASMIN account](http://www.jasmin.ac.uk/workflow/get-jasmin-account/)). Past users from CEH have found that this can be a slow process so if you do not hear back in two days contact CEDA by email to get things moved along.
+Details on how to apply for a CEDA account, and subsequently a JASMIN account can be found here: <http://help.ceda.ac.uk/category/158-getting-started> (1 - [Get a CEDA account](http://help.ceda.ac.uk/article/160-get-ceda-account); 2 - [Get a JASMIN account](http://www.jasmin.ac.uk/workflow/get-jasmin-account/)). Past users from CEH have found that this can be a slow process so if you do not hear back in two days contact CEDA by email to get things moved along.
 
 # Connecting to JASMIN with Putty and WinSCP
 
