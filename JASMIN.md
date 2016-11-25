@@ -262,7 +262,7 @@ R CMD BATCH "--args ${LSB_JOBINDEX}" --no-restore --no-save my_Rscript.R "consol
 
 * `-q short-serial` - I want my job to go to the short-serial queue
 * `-n 1` - My job needs 1 core/cpu
-* `-W 01:00` - My job will take 1 minute, if it takes longer than this terminate it [01:01:00:00 = 1 day and 1 hour]
+* `-W 01:00` - My job will take 1 hour, if it takes longer than this terminate it [23:15 = 23 hours 15 minutes, note that this is different than on Cirrus]
 * `-R "rusage[mem=4000]"` - My jobs each need 4000Mb (4GB) of RAM (memory). This is actually the default so this line could be omitted. If you need more that 4GB this line must be included, specifying the amount you need
 * `-J Test_R_Job[1-1000]` - Call my job 'Test_R_Job' and make it a 'job array'
 * `-oo R-%J-%I.o` and `-eo R-%J-%I.e` - Write out two different log files to help debugging
