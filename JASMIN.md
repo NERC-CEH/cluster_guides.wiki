@@ -5,7 +5,7 @@
   * [WinSCP](#winscp)
   * [Putty](#putty)
 * [Writing R code for LOTUS](#writing-r-code-for-lotus)
-  * [R script](#an_r-script)
+  * [R script](#an-r-script)
   * [Job file](#job-file)
     * [Job arrays](#job-arrays)
     * [Understanding queues](#understanding-queues)
