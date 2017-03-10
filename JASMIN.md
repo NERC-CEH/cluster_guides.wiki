@@ -306,7 +306,7 @@ When trying to review queues, jobs, and job arrays from the console it can be ha
 
 `bqueues` - a summary of total activity of all of the queues. This includes all users not just you.
 
-`bjobs` - a (sometimes hard to read) summary of all teh jobs you have running. If you have a job array then one each index in the array is displayed on a different line.
+`bjobs` - a (sometimes hard to read) summary of all the jobs you have running. If you have a job array then each index in the array is displayed on a different line.
 
 `bjobs -A` - as above but combines array jobs into one line.
 
