@@ -299,3 +299,21 @@ You can find out more information [on the Lotus pages](http://help.ceda.ac.uk/ar
 # Tips and tricks
 
 ## Useful commands
+
+When trying to review queues, jobs, and job arrays from the console it can be hard to get the data in a format that is easy to read. Here a few tips for commands that can help.
+
+`busers` - a simple summary of everything that you have running.
+
+`bqueues` - a summary of total activity of all of the queues. This includes all users not just you.
+
+`bjobs` - a (sometimes hard to read) summary of all teh jobs you have running. If you have a job array then one each index in the array is displayed on a different line.
+
+`bjobs -A` - as above but combines array jobs into one line.
+
+`bjobs -J my_job` - as `bjobs` but only for jobs with the name "my_job".
+
+`bjobs -q short-serial` - only shows jobs in the queue "short-serial".
+
+`bjobs -sum -J my_job` - USEFUL - gives a summary like `busers` but only for jobs with the name "my_job" this is handy when you are running more than one job.
+
+`bjobs -W` - Gives the resource use of jobs.
