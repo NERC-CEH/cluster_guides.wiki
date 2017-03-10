@@ -317,3 +317,9 @@ When trying to review queues, jobs, and job arrays from the console it can be ha
 `bjobs -sum -J my_job` - USEFUL - gives a summary like `busers` but only for jobs with the name "my_job" this is handy when you are running more than one job.
 
 `bjobs -W` - Gives the resource use of jobs.
+
+Stopping jobs is really important when something goes wrong but it is not always easy to remove just the jobs you want
+
+`bkill 0` - *CAUTION* - terminates every job you have on LOTUS.
+
+`bkill -J my_job 0` - terminates all jobs with the name "my_job".
