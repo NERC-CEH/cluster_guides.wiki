@@ -33,7 +33,7 @@ Connecting to JASMIN and LOTUS is relatively straight forward from a computer th
 
 ## SSH keys
 
-An SSH key is like a password, but your computer takes care of it rather than you having to remembering it. To get an SSH key working you need to create it on your computer and then let JASMIN know what it is. When created an SSH key has two parts 1) the private key which is only used locally on your computer and 2) the public key which is the part of the key that you register with JASMIN.
+An SSH key is like a password, but your computer takes care of it rather than you having to remembering it (although you have to remember the passphrase that is associated with the ssh key). To get an SSH key working you need to create it on your computer and then let JASMIN know what it is. When created an SSH key has two parts 1) the private key which is only used locally on your computer and 2) the public key which is the part of the key that you register with JASMIN.
 
 1. First create an SSH key by following these instructions - <http://help.ceda.ac.uk/article/185-generate-ssh-key-pair>.
 
@@ -45,36 +45,62 @@ An SSH key is like a password, but your computer takes care of it rather than yo
 
 [MobaXterm](http://help.ceda.ac.uk/article/188-mobaxterm) is the software recommended for windows users wanting to connect to JASMIN, while unix/linux users should be able to connect and use JASMIN via any terminal that supports ssh and ssh key generation. MobaXterm allows you to login to JASMIN via SSH and also provides basic FTP facilities for transferring files from/to JASMIN, although in our experience it is better to use a dedicated FTP client such as WinSCP (see section below) for transferring files as it is faster, more stable and also preserves the date modified attributes of the file.
 
+You can [download the free home edition of MobaXterm here](http://mobaxterm.mobatek.net/download-home-edition.html).
+
 Instructions provides by CEDA for logging in to JASMIN via MobaXterm can be found here: <http://help.ceda.ac.uk/article/187-login>.
 
 If you want to create the connection to JASMIN as a saved session in MobaXterm then you can do this by following these steps
 
 1. Click on the New session button at the top of the MobaXterm main window or choose New Session from the Sessions option on the menu at the top of the window.
 2. Select SSH in menu at the top session settings window that appears
-![MobaXterm SSH session settings](https://github.com/NERC-CEH/cluster_guides/blob/master/images/mobaxterm_ssh_sess_settings.png)
-3. Enter the JASMIN login server address (jasmin-login1.ceda.ac.uk) into the Remote host field
-4. Click on Advanced SSH settings tabs in the middle of the window
-5. Check Use private key box and then click in the box to the left this and browse to your SSH private key file
 
-You can [download the free home edition of MobaXterm here](http://mobaxterm.mobatek.net/download-home-edition.html).
+![MobaXterm SSH session settings](https://github.com/NERC-CEH/cluster_guides/blob/master/images/mobaxterm_ssh_sess_settings.png)
+
+3. Enter the JASMIN login server address (jasmin-login1.ceda.ac.uk) into the Remote host field
+4. Check the Specify username field and enter your JASMIN username in the box to the left
+5. Ensure that the port is set to 22
+6. Click on Advanced SSH settings tabs in the middle of the window
+7. Check "Use private key" box in the Advanced SSH settings area and then in the box to the left enter the path to private key or alternative click on the document icon at the right of the box to open a browser window and navigate to the file
+8. Click OK
+9. You should be prompted for your ssh passphrase when you attempt to login
+10. You are now on the jasmin login server. You can tell which machine you are on be the text the left of the cursor, above it reads 'jasmin-login1'. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk'. If this does not work, or you keep getting asked for a password this is because your SSH key is not working properly.
 
 ## WinSCP
 
-WinSCP is a File Transfer Protocol (FTP) tool used for moving files between your computer and other servers such as the JASMIN data-servers.
+WinSCP is a File Transfer Protocol (FTP) tool used for moving files between your computer and other servers such as the JASMIN data-servers. You can download and install WinSCP from <https://winscp.net/eng/download.php>
 
-1 - Download and install WinSCP from <https://winscp.net/eng/download.php>
+### Converting SSH key to WinSCP compatible SSH key
+Unfortunately WinSCP is not compatible with the openSSH SSH key you generated previously (if you followed the CEDA instructions) and therefore to allow WinSCP to connect with the JASMIN data server you will need to make a alternative version of your private key that WinSCP can use.
 
-2 - Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'jasmin-xfer1.ceda.ac.uk' on port '22' and add your username. Once this is complete you can save this for the future by pressing save. Make sure pagent is running with your SSH key loaded then press login to create the connection.
+To convert your openSSH key to a winSCP compatible SSH key you can use the MobaXterm SSH Key Generator that comes with MobaXterm:
 
+![MobaKeyGen](https://github.com/NERC-CEH/cluster_guides/blob/master/images/mobaKeyGen.png)
+
+1. Select MobaKeyGen from the tools menu in MobaXterm
+2. Click the load button or choose load private key from the file menu
+3. Browse to your existing openSSH key
+4. Enter the passphrase for the key
+5. If successful you should see some text showing the key in the top section of the window and the save private key button should now no longer be greyed out
+6. Click the save private key button and browse to the location where you want to store the new private key and give it a name that makes sense
+
+### Setup WinSCP
+
+1 - Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'jasmin-xfer1.ceda.ac.uk' on port '22' and add your username. 
 ![jasmin winscp1](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin1.png)
 
-If you do not have pagent running, or your SSH key is not recognised you will get an error like this
+2 - Click on the advanced button and then select SSH authentication from the menu on the left of the advance site settings
 
-![jasmin winscp connection error](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin_error.png)
+![WinSCP SSH Authetication](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_ssh_key.png)
 
-Make sure [pagent](#pagent) is running, and your key is loaded. Also make sure that your key is correct in your [My CEDA account](#ssh-keys)
+3 - Check the "Allow agent forwarding" box and then in the private key file field below click on the dots at the right hand side of the box to open a browser. Navigate to the WinSCP compatible version of the SSH key you created (should end with .ppk) and select it and then exit the advanced settings
 
-3 - When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on JASMIN. Your space on JASMIN is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off JASMIN. 
+4 - Click the save button to save these connection details for future use
+
+5 - Click the Login button. You may see an authentication banner saying that the system is monitor and restricted to authorised users, if so click continue (you can check the never show this banner again option before clicking continue if you want).
+
+6 - You should now be prompted for you ssh key passphase
+
+7 - When you connect you will see something like this. On the left are files and folders on your PC and on the right are files and folders in your folder on JASMIN. Your space on JASMIN is limited so it is a good idea, once you are finished with a project, to move any large datafiles or output files off JASMIN. 
 
 ![jasmin WinSCP explorer](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin_explorer.png)
 
