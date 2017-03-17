@@ -47,7 +47,7 @@ An SSH key is like a password, but your computer takes care of it rather than yo
 
 You can [download the free home edition of MobaXterm here](http://mobaxterm.mobatek.net/download-home-edition.html).
 
-Instructions provides by CEDA for logging in to JASMIN via MobaXterm can be found here: <http://help.ceda.ac.uk/article/187-login>.
+Instructions provided by CEDA for logging in to JASMIN via MobaXterm can be found here: <http://help.ceda.ac.uk/article/187-login>.
 
 If you want to create the connection to JASMIN as a saved session in MobaXterm then you can do this by following these steps
 
@@ -63,7 +63,15 @@ If you want to create the connection to JASMIN as a saved session in MobaXterm t
 7. Check "Use private key" box in the Advanced SSH settings area and then in the box to the left enter the path to private key or alternative click on the document icon at the right of the box to open a browser window and navigate to the file
 8. Click OK
 9. You should be prompted for your ssh passphrase when you attempt to login
-10. You are now on the jasmin login server. You can tell which machine you are on be the text the left of the cursor, above it reads 'jasmin-login1'. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk'. If this does not work, or you keep getting asked for a password this is because your SSH key is not working properly.
+10. If it worked you should now be on the jasmin login server and the prompt to the left of the cursor should read  'username@jasmin-login1' (where username is your username).
+11. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk' if successful the prompt should now read username@lotus.
+12. You are now ready to start submitting jobs to LOTUS
+
+If you can get onto the jasmin login server but not lotus it is most likely an issue with your ssh credentials not being passed correctly. Check the main MobaXterm SSH settings by selecting configuration from the settings menu at the top of the MobaXterm window.
+
+![MobaXterm main SSH settings](https://github.com/NERC-CEH/cluster_guides/blob/master/images/mobaxterm_ssh_settings.png)
+
+Click on the SSH tab and then ensure that the 'Use internal SSH agent "MobAgent"' and 'Forward SSH agents' boxes are both checked and that your ssh keys are listed in the 'Load following keys in MobAgent' box
 
 ## WinSCP
 
@@ -81,18 +89,19 @@ To convert your openSSH key to a winSCP compatible SSH key you can use the MobaX
 3. Browse to your existing openSSH key
 4. Enter the passphrase for the key
 5. If successful you should see some text showing the key in the top section of the window and the save private key button should now no longer be greyed out
-6. Click the save private key button and browse to the location where you want to store the new private key and give it a name that makes sense
+6. Click the save private key button, browse to the location where you want to store the new private key and give it a name that makes sense
 
 ### Setup WinSCP
 
 1 - Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'jasmin-xfer1.ceda.ac.uk' on port '22' and add your username. 
+
 ![jasmin winscp1](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin1.png)
 
-2 - Click on the advanced button and then select SSH authentication from the menu on the left of the advance site settings
+2 - Click on the advanced button and then select SSH authentication from the menu on the left of the advanced site settings
 
 ![WinSCP SSH Authetication](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_ssh_key.png)
 
-3 - Check the "Allow agent forwarding" box and then in the private key file field below click on the dots at the right hand side of the box to open a browser. Navigate to the WinSCP compatible version of the SSH key you created (should end with .ppk) and select it and then exit the advanced settings
+3 - Check the "Allow agent forwarding" box and then in the private key file field below click the dots at the right hand side of the box to open a browser window. Navigate in the browser window to the WinSCP compatible version of the SSH key you created (should end with .ppk), select it and then exit the advanced settings
 
 4 - Click the save button to save these connection details for future use
 
@@ -105,32 +114,6 @@ To convert your openSSH key to a winSCP compatible SSH key you can use the MobaX
 ![jasmin WinSCP explorer](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin_explorer.png)
 
 You are now able to move files back and forth to JASMIN and create new folders for your projects
-
-## Putty
-
-Putty is a tool for connecting to other machines. This will open up window that shows you the console on LOTUS which will let you submit jobs.
-
-1. Download and install putty <http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html>
-
-2. Open Putty and enter "<USERNAME>@jasmin-login1.ceda.ac.uk" in the host name field, putting your username before the '@' symbol. Make sure the connection type is SSH
-
-![putty_jasmin](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin2.png)
-
-3. Navigate the menus on the left-hand side to Connection > SSH > Auth and check the box that says 'Allow agent forwarding'. In the same section select your SSH key in the browse box
-
-![putty_jasmin](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin1.png)
-
-4. You can save these setting for the future by going back to the session screen and clicking 'save'
-
-5. Click 'Open' to connect and you should see the following console
-
-![jasmin_console](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin_console1.png)
-
-6. You are now on the jasmin login server. You can tell which machine you are on be the text the left of the cursor, above it reads 'jasmin-login1'. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk'. If this does not work, or you keep getting asked for a password this is because your SSH key is not working properly. Ensure Pagent is running and your SSH key is loaded in Pagent, also check that you have turned on agent forwarding (see step 3). If successful you should now see this console
-
-![jasmin_console2](https://github.com/NERC-CEH/cluster_guides/blob/master/images/putty_jasmin_console2.png)
-
-7. You are now ready to start submitting jobs to LOTUS
 
 # Writing R code for LOTUS
 
