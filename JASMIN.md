@@ -1,8 +1,12 @@
-____* [What is JASMIN?](#what-is-jasmin)
+# Contents
+* [What is JASMIN?](#what-is-jasmin)
 * [Getting an account to access JASMIN](#getting-an-account-to-access-jasmin)
-* [Connecting to JASMIN with Putty and WinSCP](#connecting-to-jasmin-with-putty-and-winscp)
-  * [Pagent (required)](#pagent-required)
+* [Connecting to JASMIN](#connecting-to-jasmin)
+  * [SSH keys](#ssh-keys)
+  * [MobaXterm (recommended if using windows)](#mobaxterm-\(recommended-if-using-windows\))
   * [WinSCP](#winscp)
+    * [Converting SSH key to WinSCP compatible SSH key](#converting-ssh-key-to-winscp-compatible-ssh-key)
+    * [Setup WinSCP](#setup-winscp)
   * [Putty](#putty)
 * [Writing R code for LOTUS](#writing-r-code-for-lotus)
   * [R script](#an-r-example)
@@ -12,6 +16,7 @@ ____* [What is JASMIN?](#what-is-jasmin)
     * [Job options](#job-options)
 * [Tips and tricks](#tips-and-tricks)
   * [Useful commands](#useful-commands)
+* [JASMIN Scientific Analysis Servers](#jasmin-scientific-analysis-servers)
 
 # What is JASMIN
 
@@ -341,3 +346,11 @@ Stopping jobs is really important when something goes wrong but it is not always
 `bkill 0` - *CAUTION* - terminates every job you have on LOTUS.
 
 `bkill -J my_job 0` - terminates all jobs with the name "my_job".
+
+# JASMIN Scientific Analysis Servers
+
+Scientific analysis servers are designed for interactive and ad-hoc analysis of data in group workspaces, the CEDA archives and users' home directories.  For long running and resource intensive jobs users are required to use  the LOTUS cluster which offers better I/O performance, parallelism and scheduling.
+
+Access to the scientific analysis servers is restricted to ssh login from hosts inside the RAL firewall, so access from outside needs to be achieved via one of the JASMIN login gateway machines.
+
+For information on using the JASMIN Scientific Analysis Servers see here: <http://help.ceda.ac.uk/article/121-sci-servers>
