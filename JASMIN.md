@@ -3,7 +3,7 @@
 * [Getting an account to access JASMIN](#getting-an-account-to-access-jasmin)
 * [Connecting to JASMIN](#connecting-to-jasmin)
   * [SSH keys](#ssh-keys)
-  * [MobaXterm (recommended if using windows)](#mobaxterm-\(recommended-if-using-windows\))
+  * [MobaXterm (recommended if using windows)](#mobaxterm-recommended-if-using-windows)
   * [WinSCP](#winscp)
     * [Converting SSH key to WinSCP compatible SSH key](#converting-ssh-key-to-winscp-compatible-ssh-key)
     * [Setup WinSCP](#setup-winscp)
