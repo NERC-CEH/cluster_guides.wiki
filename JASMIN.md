@@ -47,7 +47,14 @@ An SSH key is like a password, but your computer takes care of it rather than yo
 
 Instructions provides by CEDA for logging in to JASMIN via MobaXterm can be found here: <http://help.ceda.ac.uk/article/187-login>.
 
-If you want to create the connection to JASMIN as a saved session in MobaXterm then you can 
+If you want to create the connection to JASMIN as a saved session in MobaXterm then you can do this by following these steps
+
+1. Click on the New session button at the top of the MobaXterm main window or choose New Session from the Sessions option on the menu at the top of the window.
+2. Select SSH in menu at the top session settings window that appears
+![MobaXterm SSH session settings](https://github.com/NERC-CEH/cluster_guides/blob/master/images/mobaxterm_ssh_sess_settings.png)
+3. Enter the JASMIN login server address (jasmin-login1.ceda.ac.uk) into the Remote host field
+4. Click on Advanced SSH settings tabs in the middle of the window
+5. Check Use private key box and then click in the box to the left this and browse to your SSH private key file
 
 You can [download the free home edition of MobaXterm here](http://mobaxterm.mobatek.net/download-home-edition.html).
 
