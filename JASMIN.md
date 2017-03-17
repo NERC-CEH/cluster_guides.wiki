@@ -1,4 +1,4 @@
-* [What is JASMIN?](#what-is-jasmin)
+____* [What is JASMIN?](#what-is-jasmin)
 * [Getting an account to access JASMIN](#getting-an-account-to-access-jasmin)
 * [Connecting to JASMIN with Putty and WinSCP](#connecting-to-jasmin-with-putty-and-winscp)
   * [Pagent (required)](#pagent-required)
@@ -21,37 +21,39 @@ From the [JASMIN website](http://www.jasmin.ac.uk/what-is-jasmin/), "*The JASMIN
 
 # Getting an account to access JASMIN
 
-To get access to JASMIN, and any of the computer resources within it, you must first get a CEDA (Centre for Environmental Data Analysis) account. Once you have a CEDA account you can then apply to use JASMIN (a little complicated, I know).
+The process for getting a JASMIN account has been streamlined so that you apply directly for a JASMIN account via the [JASMIN Account Portal](https://accounts.jasmin.ac.uk/). The process for applying for a JASMIN account involves filling in an online application form, verifying your email address and then waiting on approval. On approval you will receive an email saying your application has been accepted and inviting you to complete your account creation. It is important to note that at this stage you will be required to register your public SSH key with JASMIN (see section on SSH key below). 
 
-Details on how to apply for a CEDA account, and subsequently a JASMIN account can be found here: <http://help.ceda.ac.uk/category/158-getting-started> (1 - [Get a CEDA account](http://help.ceda.ac.uk/article/160-get-ceda-account); 2 - [Get a JASMIN account](http://www.jasmin.ac.uk/workflow/get-jasmin-account/)). Past users from CEH have found that this can be a slow process so if you do not hear back in two days contact CEDA by email to get things moved along.
+Official documentation on how to apply for a JASMIN account can be found on here: <http://help.ceda.ac.uk/article/4435-get-a-jasmin-account> including a [video tutorial](https://www.youtube.com/watch?v=UMrUB7UKNcc&index=2&list=PLyBwrm7gQcuV3I1zrI8Rop2WgEP6vPXJL)
 
-# Connecting to JASMIN with Putty and WinSCP
+Historically to get access to JASMIN you first had apply for a CEDA (Centre for Environmental Data Analysis) account and then using your CEDA account had to apply for access to use JASMIN. You may encounter documentation online that refers to this process for accessing JASMIN however you should ignore these outdated instructions and follow the new procedure outlined in the documentation linked above. 
 
-Connecting to JASMIN and LOTUS is relatively straight forward from a computer that is in CEH. If you try to connect form an outside computer you will get an error message like "*Server unexpectedly closed network connection*". When using JASMIN you will need to set up SSH keys. This is like a password, but your computer takes care of it rather than you having to remembering it. To get an SSH key working you need to create it on your computer and then let JASMIN know what it is. 
+# Connecting to JASMIN
+
+Connecting to JASMIN and LOTUS is relatively straight forward from a computer that is in CEH. If you try to connect form an outside computer you will get an error message like "*Server unexpectedly closed network connection*". When using JASMIN you will need to set up SSH keys.
 
 ## SSH keys
 
-1. The first step is to create an SSH key, to do this follow these instructions - <http://help.ceda.ac.uk/article/185-generate-ssh-key-pair>
+An SSH key is like a password, but your computer takes care of it rather than you having to remembering it. To get an SSH key working you need to create it on your computer and then let JASMIN know what it is. When created an SSH key has two parts 1) the private key which is only used locally on your computer and 2) the public key which is the part of the key that you register with JASMIN.
 
-2. Second, register the key you created with your *My CEDA* account - <http://help.ceda.ac.uk/article/163-register-public-key>
+1. First create an SSH key by following these instructions - <http://help.ceda.ac.uk/article/185-generate-ssh-key-pair>.
 
-3. Finally you want to add your key to Pagent (see below)
+2. Second, copy the public part of key into the SSH public key box on the account creation form in the final step of creating your JASMIN account.
 
-## Pagent (required)
+3. Finally load/register your private key with the SSH software you are using on your computer to connect to JASMIN (e.g. MobaXterm/WinSCP)
 
-Pagent is a piece of software that looks after your SSH keys and hands them over to servers as and when they are requested. You can [download Pagent here](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). 
+## MobaXterm (recommended if using windows)
 
-Once you have downloaded and installed pagent launch the program - you will need to do this every time before connecting to JASMIN - and click 'Add Key'
+[MobaXterm](http://help.ceda.ac.uk/article/188-mobaxterm) is the software recommended for windows users wanting to connect to JASMIN, while unix/linux users should be able to connect and use JASMIN via any terminal that supports ssh and ssh key generation. MobaXterm allows you to login to JASMIN via SSH and also provides basic FTP facilities for transferring files from/to JASMIN, although in our experience it is better to use a dedicated FTP client such as WinSCP (see section below) for transferring files as it is faster, more stable and also preserves the date modified attributes of the file.
 
-![Pagent dialogue](https://github.com/NERC-CEH/cluster_guides/blob/master/images/pagent_dialogue.png)
+Instructions provides by CEDA for logging in to JASMIN via MobaXterm can be found here: <http://help.ceda.ac.uk/article/187-login>.
 
-Then select the SSH key which you [created earlier](#ssh-keys)
+If you want to create the connection to JASMIN as a saved session in MobaXterm then you can 
 
-![add SSH](https://github.com/NERC-CEH/cluster_guides/blob/master/images/addSSH.png)
+You can [download the free home edition of MobaXterm here](http://mobaxterm.mobatek.net/download-home-edition.html).
 
 ## WinSCP
 
-WinSCP is a tool for moving files between your computer and the JASMIN data-servers.
+WinSCP is a File Transfer Protocol (FTP) tool used for moving files between your computer and other servers such as the JASMIN data-servers.
 
 1 - Download and install WinSCP from <https://winscp.net/eng/download.php>
 
