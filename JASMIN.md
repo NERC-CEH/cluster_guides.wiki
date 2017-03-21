@@ -16,6 +16,10 @@
     * [Job options](#job-options)
 * [Tips and tricks](#tips-and-tricks)
   * [Useful commands](#useful-commands)
+* [Data Storage](#data-storage)
+  * [Home Directory](#home-directory)
+  * [Group Workspace](#group-workspace)
+  * [Scatch and Temporary](#scratch-and-temporary)
 * [JASMIN Scientific Analysis Servers](#jasmin-scientific-analysis-servers)
 
 # What is JASMIN
@@ -346,6 +350,33 @@ Stopping jobs is really important when something goes wrong but it is not always
 `bkill 0` - *CAUTION* - terminates every job you have on LOTUS.
 
 `bkill -J my_job 0` - terminates all jobs with the name "my_job".
+
+# Data Storage
+
+There are three main data storage options when using JASMIN/Lotus, however they differ in the amount storage available, the duration that files can be stored, where they can be accessed from and the whether you need to apply for access in the first place. It is best to familiarise yourself with the different options and their constraints so that you use the storage areas effective and avoid problems and/or data loss. It should be noted that the data storage options are not really meant for the long-term storage of data but rather for the temporary storage of data files and output files during the running of analaysis. Once your analysis is complete you should copy the files you want/need back to CEH's internal storage network before removing the files from the JASMIN storage network making the space available for future analyses.
+
+## Home Directory
+Each user has a home directory located at /home/users/<user_id>. The directory has a default **quota of 10GB** but you can temporarily exceed this quota for brief periods of time however if you continue to exceed this quota for longer periods of time you will be prevented from  adding more files or running jobs. Your home directory is accessible from most of the interactive and batch computing resources provided, even the JASMIN login server.
+
+For smaller analyses or those that don't produce much output then your home directory should provide sufficient space and this will probably be the easiest location to store your output. For larger analyses it is recommended to use a [group workspace](#group-workspace)
+
+For more information on the home directory see <http://help.ceda.ac.uk/article/176-storage>
+
+## Group Workspace
+
+Group Workspaces (GWSs) are portions of disk allocated for particular projects to manage themselves, enabling collaborating scientists to share network accessible storage on JASMIN. In order to use a group workspace you first need to request access to a group workspace. CEH has a group workspace (ceh_generic) that users from CEH can apply for access to. When you apply you should have an idea of how much data storage space you will need to conduct your analyses. It should be noted that the GWSs are not accessible from the JASMIN login servers. If you are going to be doing analysis that use/produce large data files then you should really use the CEH group workspace.
+
+For more information on Group Workspaces see <http://help.ceda.ac.uk/article/199-introduction-to-group-workspaces>
+
+## Scratch and Temporary
+
+The Scratch directory, located at /work/scratch, is a temporary file space that is shared across the entire LOTUS cluster and the scientific analysis servers. It is meant to be a location where any intermediate data files (i.e. files created and used during the analysis but are not ultimately required at the end) can be stored to be accessible by all processes. It should be noted that there is **only 4TB of "scratch storage" for all users** so it is not suitable for the storage of large files. **When using the "scratch" space please create a sub-directory (e.g. /work/scratch/<user_id>) and write your data there**.
+
+The local temporary directories, located at /tmp on each cluster node, are similar to the Scratch storage but are local to each cluster node rather than being available to all nodes and therefore files stored in these locations will only be accessible to processes on that node. The /tmp storage should only be used for storing small temporary files that only need to be read by local processes.
+
+It is important that is you use the /work/scatch or /tmp storage locations your **job(s) delete any files stored therein upon completion.**
+
+For more information on the Scratch and temporary storage see <http://help.ceda.ac.uk/article/176-storage>
 
 # JASMIN Scientific Analysis Servers
 
