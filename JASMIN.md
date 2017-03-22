@@ -65,15 +65,15 @@ If you want to create the connection to JASMIN as a saved session in MobaXterm t
 
 ![MobaXterm SSH session settings](https://github.com/NERC-CEH/cluster_guides/blob/master/images/mobaxterm_ssh_sess_settings.png)
 
-3. Enter the JASMIN login server address (jasmin-login1.ceda.ac.uk) into the Remote host field
+3. Enter the JASMIN login server address `jasmin-login1.ceda.ac.uk` into the Remote host field
 4. Check the Specify username field and enter your JASMIN username in the box to the left
-5. Ensure that the port is set to 22
+5. Ensure that the port is set to `22`
 6. Click on Advanced SSH settings tabs in the middle of the window
 7. Check "Use private key" box in the Advanced SSH settings area and then in the box to the left enter the path to private key or alternative click on the document icon at the right of the box to open a browser window and navigate to the file
 8. Click OK
 9. You should be prompted for your ssh passphrase when you attempt to login
-10. If it worked you should now be on the jasmin login server and the prompt to the left of the cursor should read  'username@jasmin-login1' (where username is your username).
-11. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter 'ssh lotus.jc.rl.ac.uk' if successful the prompt should now read username@lotus.
+10. If it worked you should now be on the jasmin login server and the prompt to the left of the cursor should read  `username@jasmin-login1` (where username is your username).
+11. From here we need to navigate to the part of JASMIN that we want to use. To navigate to LOTUS enter `ssh lotus.jc.rl.ac.uk` if successful the prompt should now read `username@lotus`.
 12. You are now ready to start submitting jobs to LOTUS
 
 If you can get onto the jasmin login server but not lotus it is most likely an issue with your ssh credentials not being passed correctly. Check the main MobaXterm SSH settings by selecting configuration from the settings menu at the top of the MobaXterm window.
@@ -102,7 +102,7 @@ To convert your openSSH key to a winSCP compatible SSH key you can use the MobaX
 
 ### Setup WinSCP
 
-1 - Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to 'jasmin-xfer1.ceda.ac.uk' on port '22' and add your username. 
+1 - Open WinSCP and select new site from the left hand pane. On the right select protocol 'SFTP', set the host name to `jasmin-xfer1.ceda.ac.uk` on port `22` and add your username. 
 
 ![jasmin winscp1](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin1.png)
 
@@ -356,7 +356,7 @@ Stopping jobs is really important when something goes wrong but it is not always
 There are three main data storage options when using JASMIN/Lotus, however they differ in the amount storage available, the duration that files can be stored, where they can be accessed from and the whether you need to apply for access in the first place. It is best to familiarise yourself with the different options and their constraints so that you use the storage areas effective and avoid problems and/or data loss. It should be noted that the data storage options are not really meant for the long-term storage of data but rather for the temporary storage of data files and output files during the running of analaysis. Once your analysis is complete you should copy the files you want/need back to CEH's internal storage network before removing the files from the JASMIN storage network making the space available for future analyses.
 
 ## Home Directory
-Each user has a home directory located at /home/users/<user_id>. The directory has a default **quota of 10GB** but you can temporarily exceed this quota for brief periods of time however if you continue to exceed this quota for longer periods of time you will be prevented from  adding more files or running jobs. Your home directory is accessible from most of the interactive and batch computing resources provided, even the JASMIN login server.
+Each user has a home directory located at `/home/users/<user_id>`. The directory has a default **quota of 10GB** but you can temporarily exceed this quota for brief periods of time however if you continue to exceed this quota for longer periods of time you will be prevented from  adding more files or running jobs. Your home directory is accessible from most of the interactive and batch computing resources provided, even the JASMIN login server.
 
 For smaller analyses or those that don't produce much output then your home directory should provide sufficient space and this will probably be the easiest location to store your output. For larger analyses it is recommended to use a [group workspace](#group-workspace)
 
@@ -364,17 +364,17 @@ For more information on the home directory see <http://help.ceda.ac.uk/article/1
 
 ## Group Workspace
 
-Group Workspaces (GWSs) are portions of disk allocated for particular projects to manage themselves, enabling collaborating scientists to share network accessible storage on JASMIN. In order to use a group workspace you first need to request access to a group workspace. CEH has a group workspace (ceh_generic) that users from CEH can apply for access to. When you apply you should have an idea of how much data storage space you will need to conduct your analyses. It should be noted that the GWSs are not accessible from the JASMIN login servers. If you are going to be doing analysis that use/produce large data files then you should really use the CEH group workspace.
+Group Workspaces (GWSs) are portions of disk allocated for particular projects to manage themselves, enabling collaborating scientists to share network accessible storage on JASMIN. In order to use a group workspace you first need to request access to a group workspace. CEH has a couple of group workspaces (`ceh_generic` & `cehhmf`) that users from CEH can apply for access to. The `cehhmf` workspace is restricted to use for CEH's Hydrological Modelling and Forecasting and therefore will only be appropriate a subset of CEH users while the `ceh_generic` workspace is for wider use and is probably the workspace most users within CEH should apply for access to if they need more space than provided by the home directory. When you apply you should have an idea of how much data storage space you will need to conduct your analyses. It should be noted that the GWSs are not accessible from the JASMIN login servers. If you are going to be doing analysis that use/produce large data files then you should really use the CEH group workspace.
 
 For more information on Group Workspaces see <http://help.ceda.ac.uk/article/199-introduction-to-group-workspaces>
 
 ## Scratch and Temporary
 
-The Scratch directory, located at /work/scratch, is a temporary file space that is shared across the entire LOTUS cluster and the scientific analysis servers. It is meant to be a location where any intermediate data files (i.e. files created and used during the analysis but are not ultimately required at the end) can be stored to be accessible by all processes. It should be noted that there is **only 4TB of "scratch storage" for all users** so it is not suitable for the storage of large files. **When using the "scratch" space please create a sub-directory (e.g. /work/scratch/<user_id>) and write your data there**.
+The Scratch directory, located at `/work/scratch`, is a temporary file space that is shared across the entire LOTUS cluster and the scientific analysis servers. It is meant to be a location where any intermediate data files (i.e. files created and used during the analysis but are not ultimately required at the end) can be stored to be accessible by all processes. It should be noted that there is **only 4TB of "scratch storage" for all users** so it is not suitable for the storage of large files. **When using the "scratch" space please create a sub-directory (e.g. `/work/scratch/<user_id>`) and write your data there**.
 
-The local temporary directories, located at /tmp on each cluster node, are similar to the Scratch storage but are local to each cluster node rather than being available to all nodes and therefore files stored in these locations will only be accessible to processes on that node. The /tmp storage should only be used for storing small temporary files that only need to be read by local processes.
+The local temporary directories, located at `/tmp` on each cluster node, are similar to the Scratch storage but are local to each cluster node rather than being available to all nodes and therefore files stored in these locations will only be accessible to processes on that node. The `/tmp` storage should only be used for storing small temporary files that only need to be read by local processes.
 
-It is important that is you use the /work/scatch or /tmp storage locations your **job(s) delete any files stored therein upon completion.**
+It is important that is you use the `/work/scatch` or `/tmp` storage locations your **job(s) delete any files stored therein upon completion.**
 
 For more information on the Scratch and temporary storage see <http://help.ceda.ac.uk/article/176-storage>
 
