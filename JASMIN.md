@@ -122,7 +122,9 @@ To convert your openSSH key to a winSCP compatible SSH key you can use the MobaX
 
 ![jasmin WinSCP explorer](https://github.com/NERC-CEH/cluster_guides/blob/master/images/winscp_jasmin_explorer.png)
 
-You are now able to move files back and forth to JASMIN and create new folders for your projects
+You are now able to move files back and forth to JASMIN and create new folders for your projects.
+
+For more information on the data storage options available see the [Data Storage](#data-storage) information below.
 
 # Writing R code for LOTUS
 
@@ -364,7 +366,13 @@ For more information on the home directory see <http://help.ceda.ac.uk/article/1
 
 ## Group Workspace
 
-Group Workspaces (GWSs) are portions of disk allocated for particular projects to manage themselves, enabling collaborating scientists to share network accessible storage on JASMIN. In order to use a group workspace you first need to request access to a group workspace. CEH has a couple of group workspaces (`ceh_generic` & `cehhmf`) that users from CEH can apply for access to. The `cehhmf` workspace is restricted to use for CEH's Hydrological Modelling and Forecasting and therefore will only be appropriate a subset of CEH users while the `ceh_generic` workspace is for wider use and is probably the workspace most users within CEH should apply for access to if they need more space than provided by the home directory. When you apply you should have an idea of how much data storage space you will need to conduct your analyses. It should be noted that the GWSs are not accessible from the JASMIN login servers. If you are going to be doing analysis that use/produce large data files then you should really use the CEH group workspace.
+Group Workspaces (GWSs) are portions of disk allocated for particular projects to manage themselves, enabling collaborating scientists to share network accessible storage on JASMIN. In order to use a group workspace you first need to request access to a group workspace.
+
+CEH has a couple of group workspaces (`ceh_generic` & `cehhmf`) that users from CEH can apply for access to. The `cehhmf` workspace is restricted to use for CEH's Hydrological Modelling and Forecasting and therefore will only be appropriate a subset of CEH users while the `ceh_generic` workspace is for wider use and is probably the workspace most users within CEH should apply for access to if they need more space than provided by the home directory. When you apply you should have an idea of how much data storage space you will need to conduct your analyses.
+
+The group workspaces are located at `/group_workspaces` and are distributed between 4 sub-directories (`cems`,`cems2`,`jasmin`,`jasmin2`). The paths to the two CEH group workspaces are `/group_workspaces/jasmin/cehhmf` and `/group_workspaces/jasmin2/ceh_generic` for the Hydrological modelling and generic workspaces respectively.
+
+It should be noted that the GWSs are not accessible from the JASMIN login servers. If you are going to be doing analyses that use/produce large data files then you should really use a group workspace for your data storage.
 
 For more information on Group Workspaces see <http://help.ceda.ac.uk/article/199-introduction-to-group-workspaces>
 
