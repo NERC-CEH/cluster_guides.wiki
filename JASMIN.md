@@ -390,6 +390,6 @@ For more information on the Scratch and temporary storage see <http://help.ceda.
 
 Scientific analysis servers are designed for interactive and ad-hoc analysis of data in group workspaces, the CEDA archives and users' home directories.  For long running and resource intensive jobs users are required to use  the LOTUS cluster which offers better I/O performance, parallelism and scheduling.
 
-Access to the scientific analysis servers is restricted to ssh login from hosts inside the RAL firewall, so access from outside needs to be achieved via one of the JASMIN login gateway machines.
+Access to the scientific analysis servers is restricted to ssh login from hosts inside the RAL firewall, so access from outside needs to be achieved via one of the JASMIN login gateway machines. The addresses for these servers are; `jasmin-sci1.ceda.ac.uk`, `jasmin-sci2.ceda.ac.uk`, and `jasmin-sci3.ceda.ac.uk`.
 
 For information on using the JASMIN Scientific Analysis Servers see here: <http://help.ceda.ac.uk/article/121-sci-servers>
