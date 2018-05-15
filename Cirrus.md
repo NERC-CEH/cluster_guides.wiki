@@ -79,6 +79,15 @@ Writing R code to run on Cirrus does not need to be complicated and in most case
 
 ## Need more memory?
 
+The R630 systems have 128gb of memory, but a few gig is needed for the OS (etc.).  However if more than one job is running on the system then that will reduce the amount of memory available.  Try using the following in your job file,
+
+#PBS -l nodes=1:ppn=16
+#PBS -l mem=120gb
+#PBS -l walltime=480:00:00
+#PBS -q r630-longq
+
+This should reserve one node for a job, giving the best change of it working.  
+
 ## Need to parallelise?
 
 If you are looking to parllelise a task you run in R the first thing you need to do is find your loop. This is the part of your code where you would normally loop through each of your tasks (e.g. species/years/rivers) in series. It is best to find the lowest level loop and parallelise across this. For example if you are modelling the distribution of 10 species for each of 10 years than you could parallelise across species, or better parallelise across species-year combinations. Paralellising at the lowest level allows you to make better use of large clusters. In the previous example if you parallelise across species you can run all 10 species in parallel speeding your code up by x10. However if you parallelised across species-year combinations you could run all these in parallel speeding up your code by x100. 
