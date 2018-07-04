@@ -325,6 +325,8 @@ parallel_fun <- function(chain){
 
 **ls**         List all files and directories in the current working directory.
 
+**man**        Typing this command followed by another brings up the manual pages for that command.  E.g. man qsub will show the manual pages for the qsub function.
+
 **Other hints and tips:**
 
 1. *up arrow* Using the up arrow on your keyboard will bring up previous commands you have used.  This can save you typing them out every time.
