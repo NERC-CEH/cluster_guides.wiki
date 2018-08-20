@@ -401,6 +401,8 @@ parallel_fun <- function(chain){
 
 **qstat**      This is similar to showq, it will bring up a table with information on each job including: job ID, name of the job, the user, the run time and which queue the job has been submitted to.  This could be useful to see which queues have space available.
 
+**qstat -n**   This shows you which nodes are in use.
+
 **qsub**       This command, followed by the name of the jobfile (e.g. qsub jobfile.job) will submit your job to the cluster.  Make sure that your directory is set to where this file can be found (see below).
 
 **qdel**       This command can remove jobs from the cluster if you want to stop it before it is complete.  You follow this command with the job ID number (e.g. qdel 987654).
