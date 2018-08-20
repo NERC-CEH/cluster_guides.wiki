@@ -164,12 +164,87 @@ sfStop()
 
 
 # Writing a job script for Cirrus
+Here is an example job script that can be used to submit jobs to Cirrus, it can be written as a text file and should be saved as a .job file.  So it is distinguishable here I have inserted it as a chunk of r code, but it should be a text file:
+
+```r
+#!/bin/sh
+
+# This example queue file is for R running parallel on 1 node.
+# It uses 30 processors
+#PBS -l nodes=30
+
+# Queue choices are: longq, shortq, r630-longq, r630-shortq, vlongq
+#PBS -q r630-longq
+
+# Request 2 days of walltime
+#PBS -l walltime=5:00:00:00
+
+# Email address of user
+#PBS -M my_email@ceh.ac.uk
+
+# Choose the name of your job
+#PBS -N name_of_job_to_run
+
+# Sets mailing options:
+#  a - send mail to user when job is aborted by batch system
+#	b - send mail to user when job begins execution
+#	e - send mail to user when job terminates
+#PBS -m abe
+
+# Change to directory where job was submitted
+cd $PBS_O_WORKDIR
+
+## Start Debug
+# Show details, especially nodes.
+# PBS_NODEFILE contains the names of assigned nodes
+# The results of most of the following commands appear in the error file
+echo "PBS Environment info:"
+echo "     PBS_O_HOST: $PBS_O_HOST"
+echo "     PBS_O_QUEUE: $PBS_O_QUEUE"
+echo "     PBS_O_SYSTEM: $PBS_O_SYSTEM"
+echo "     PBS_O_WORKDIR: $PBS_O_WORKDIR"
+echo "     PBS_ENVIRONMENT: $PBS_ENVIRONMENT"
+echo "     PBS_JOBID: $PBS_JOBID"
+echo "     PBS_JOBNAME: $PBS_JOBNAME"
+echo "     PBS_QUEUE: $PBS_QUEUE"
+echo "     PBS_NODEFILE: $PBS_NODEFILE"
+echo ""
+## End Debug
+
+# Load the correct modules 
+module add shared torque maui R/3.1.2 openmpi/gcc/64
+module add JAG
+module add OpenBUGS
+
+# List the modules you have loaded so you know what you are using
+module list
+
+# This line is optional and just prints out the date/time right before
+# the job begins. It can be commented out if you choose.
+echo "Job started at: `date '+%Y-%m-%d %T'`"
+
+# Invoke R with mpiexec; and disable OpenMPIs openib byte transport layer 
+# Use only 1 core for master process; Rmpi launches slaves on others
+RUNDIR="$HOME/My_working_directory"
+cd $RUNDIR
+mpiexec -np 1 --hostfile $PBS_NODEFILE R CMD BATCH $RUNDIR/Your_R_script.r
+
+# This line is optional and just prints out the date/time right after
+#the job ends. It can be commented out if you choose.
+echo "Job ended at: `date '+%Y-%m-%d %T'`"
+
+```
+
 
 # Etiquette on Cirrus
 
 ## Booking time
 
 # Submitting a job to Cirrus
+
+To submit a job to Cirrus, use the qsub command followed by the name of the job script:
+
+qsub job_script.job
 
 # Useful tricks and tips
 
