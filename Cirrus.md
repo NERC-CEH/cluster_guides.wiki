@@ -235,6 +235,12 @@ echo "Job ended at: `date '+%Y-%m-%d %T'`"
 
 ```
 
+Helpful additions to job script:
+** #PBS -l mem=90gb ** request extra memory
+
+** #PBS -l nodes=1:ppn=4 ** run in parallel across 4 processors
+
+** #PBS -l nodes=node003.cm.cluster:ppn=4 ** request specific node
 
 # Etiquette on Cirrus
 
