@@ -244,12 +244,17 @@ Helpful additions to job script:
 
 # Etiquette on Cirrus
 
+Don't be a cluster hog... that is all.
+
 ## Booking time
+
+There is a calendar in the outlook address book where time should be booked for using Cirrus.  However, no one ever does this.
 
 # Submitting a job to Cirrus
 
-To submit a job to Cirrus, use the qsub command followed by the name of the job script:
+To submit a job to Cirrus, use the qsub command in Putty followed by the name of the job script.  Make sure you are in the working directory where the job script can be found, if not, change to that directory:
 
+cd Directory/project_dir
 qsub job_script.job
 
 # Useful tricks and tips
